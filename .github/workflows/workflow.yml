@@ -12,13 +12,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ["macos-14", "macos-15", "ubuntu-22.04", "ubuntu-24.04", "ubuntu-24.04-arm", "windows-2022", "windows-2025"]
+        os: ["macos-15", "macos-26", "ubuntu-22.04", "ubuntu-24.04", "ubuntu-24.04-arm", "windows-2022", "windows-2025"]
         racket-version: ["8.15", "8.16", "stable", "current", "pre-release"]
         racket-variant: ["BC", "CS"]
         exclude:
-          - os: "macos-14"
-            racket-variant: "BC"
           - os: "macos-15"
+            racket-variant: "BC"
+          - os: "macos-26"
             racket-variant: "BC"
           - os: "ubuntu-24.04-arm"
           - racket-variant: "BC"
