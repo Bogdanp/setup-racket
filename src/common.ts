@@ -348,7 +348,7 @@ export function lookupStableVersion(): Promise<string> {
         }
         resolve(res[1]);
       });
-    });
+    }).on('error', reject);
   });
 }
 
