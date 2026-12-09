@@ -331,24 +331,26 @@ const versionRe = /\(stable "([^"]+)"\)/;
 
 export function lookupStableVersion(): Promise<string> {
   return new Promise((resolve, reject) => {
-    https.get('https://download.racket-lang.org/version.txt', res => {
-      const {statusCode} = res;
-      if (statusCode !== 200) {
-        reject(new Error(`request failed with status code ${statusCode}`));
-        return;
-      }
-
-      let data = '';
-      res.on('data', chunk => (data += chunk));
-      res.on('end', () => {
-        const res = versionRe.exec(data);
-        if (res == null) {
-          reject(new Error(`failed to parse version from data: ${data}`));
+    https
+      .get('https://download.racket-lang.org/version.txt', res => {
+        const {statusCode} = res;
+        if (statusCode !== 200) {
+          reject(new Error(`request failed with status code ${statusCode}`));
           return;
         }
-        resolve(res[1]);
-      });
-    }).on('error', reject);
+
+        let data = '';
+        res.on('data', chunk => (data += chunk));
+        res.on('end', () => {
+          const res = versionRe.exec(data);
+          if (res == null) {
+            reject(new Error(`failed to parse version from data: ${data}`));
+            return;
+          }
+          resolve(res[1]);
+        });
+      })
+      .on('error', reject);
   });
 }
 
